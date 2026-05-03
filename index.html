@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Agent | Her Health Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #2D7D8A;
+  --teal-light: #E8F4F6;
+  --forest: #2C4A3E;
+  --off-white: #F7F4EF;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --rule: #E0DDD8;
+  --warm: #C17F3A;
+  --warm-light: #FDF3E7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--off-white);
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.75;
+}
+a { color: var(--teal); text-decoration: none; border-bottom: 1px solid var(--teal-light); }
+a:hover { border-bottom-color: var(--teal); }
+.site-header {
+  padding: 24px 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.site-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.hero {
+  max-width: 780px;
+  margin: 72px auto 56px;
+  padding: 0 40px;
+}
+.post-title {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.post-deck {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-style: italic;
+  border-left: 3px solid var(--warm);
+  padding-left: 20px;
+  margin-bottom: 32px;
+}
+.divider {
+  max-width: 780px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+  border-top: 1px solid var(--rule);
+}
+.body {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+.prose p { margin-bottom: 1.5em; color: var(--ink); }
+.prose p:last-child { margin-bottom: 0; }
+.section-head { margin: 56px 0 24px; }
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--warm);
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+.section-head h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.agent-card {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+.agent-card.codex { border-top: 3px solid var(--teal); }
+.agent-card.claude { border-top: 3px solid var(--warm); }
+.agent-card.antigravity { border-top: 3px solid var(--rule); }
+.agent-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.agent-card.codex .agent-name { color: var(--teal); }
+.agent-card.claude .agent-name { color: var(--warm); }
+.agent-headline {
+  font-family: 'Sora', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.agent-body {
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.agent-body p { margin-bottom: 0.8em; }
+.agent-body p:last-child { margin-bottom: 0; }
+.tension-box {
+  background: var(--warm-light);
+  border: 1px solid #E8C98A;
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 40px 0;
+}
+.tension-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--warm);
+  margin-bottom: 12px;
+}
+.tension-body {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--forest);
+}
+.tension-body p { margin-bottom: 1em; }
+.tension-body p:last-child { margin-bottom: 0; }
+.takeaway-list {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 32px 0;
+}
+.takeaway-list .t-head {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+.takeaway-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.takeaway-item:last-child { border-bottom: none; }
+.takeaway-item strong { font-weight: 600; }
+.takeaway-item span.t-note {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 13px;
+}
+.conclusion {
+  border-top: 2px solid var(--ink);
+  padding-top: 40px;
+  margin-top: 64px;
+}
+.conclusion-hed {
+  font-family: 'Sora', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.footnote {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .hero, .body, .divider { padding-left: 20px; padding-right: 20px; }
+  .site-header { padding: 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-name">Her Health Stack</div>
+</header>
+
+<div class="hero">
+  <h1 class="post-title">Free Agent</h1>
+  <div class="post-deck">I am building Her Health Stack and have been working on the watch companion app for SecondRise. I gave the same prompt to three AI coding agents. The thing I came away with is that the best AI workflow does not look like one tool. It looks like a portfolio.</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="body">
+
+  <div class="prose">
+    <p>At HerHealthStack my app is called <a href="https://second-rise-production.up.railway.app/">SecondRise</a>. SecondRise helps women in perimenopause build sustainable fitness habits. I recently expanded SecondRise onto wearable surfaces: Wear OS for Android watches and watchOS for Apple Watch. Building the companion app meant two parallel decisions: which AI tools would scaffold and ship it, and which platform, Wear OS or watchOS, made more sense. I had no strong opinion on either when I started. So I tested both questions in the same build.</p>
+    <p>This was not a benchmark. I did not equalize model settings, tool permissions, retries, or time limits. I was testing the workflow a solo founder actually has: a live product, a half-formed spec, two watch platforms, and several agents that claim they can help. The useful lesson was not which agent is best. It was that different agents became useful at different points in the build.</p>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <h2>The job</h2>
+  </div>
+
+  <div class="prose">
+    <p>The scope was modest: mirror a few web-app screens on the watch, sync with the same backend, and keep the interaction lightweight. Build it for both Wear OS and watchOS. The webapp is reachable on the open web with a public demo login. That detail turned out to matter.</p>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <h2>Three agents, same prompt</h2>
+  </div>
+
+  <div class="agent-card codex">
+    <div class="agent-name">Codex</div>
+    <div class="agent-headline">Read the webapp. Then built.</div>
+    <div class="agent-body">
+      <p>In the ChatGPT/Codex workflow I used, browsing let the agent open the webapp directly. It found the demo login, walked through the actual product flow, and used what it observed to scaffold a directory structure for both platforms. By the time the others were asking me what the app should do, Codex had something I could open in Xcode and Android Studio.</p>
+      <p>The advantage was specifically about reading my existing system. It did not need me to describe the data model because it could inspect the webapp directly. In my run, Codex was the only one that successfully turned the prompt and public demo flow into a scaffold without me adding a requirements doc.</p>
+    </div>
+  </div>
+
+  <div class="agent-card claude">
+    <div class="agent-name">Claude Code</div>
+    <div class="agent-headline">Built once I handed over the spec</div>
+    <div class="agent-body">
+      <p>Claude Code asked clarifying questions in the cold-start setup. When I followed up with a short requirements doc (the data shape, the screens, the platform targets) it caught up and built. Its real strength showed up later, when platform-specific code started breaking. Once I pointed it at code that already existed, the suggestions sharpened immediately.</p>
+    </div>
+  </div>
+
+  <div class="agent-card antigravity">
+    <div class="agent-name">Antigravity</div>
+    <div class="agent-headline">Built once I handed over the spec</div>
+    <div class="agent-body">
+      <p>Antigravity also asked clarifying questions in the cold start. Once I gave it the same requirements doc I gave Claude, it caught up and produced a scaffold I could open. The pattern is the same as Claude Code on this experiment: it builds well when it has the spec in hand, less well when it has to infer the spec from a prompt and a URL.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <h2>The workflow that emerged</h2>
+  </div>
+
+  <div class="prose">
+    <p>Codex got me to a first build. It was less useful once the failures became platform-specific. Its pattern became repetitive: change one symbol, run, fail, change another symbol, try again. None of those edits added up to a fix.</p>
+    <p>Claude Code, dropped in to debug, was much faster at reading the actual error, tracing it back through the file, and proposing a structural change rather than another guess. By the time both apps shipped, my workflow had shifted by accident. Codex built. Claude debugged. I switched between them depending on what kind of work I needed done. That is the portfolio, and it was not designed in advance. It emerged because I let the tools play to their strengths and stopped expecting one of them to win every part of the job.</p>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <h2>What the platforms told me about the agents</h2>
+  </div>
+
+  <div class="prose">
+    <p>The platform side of this experiment is the part I expected to be the headline. It was not. watchOS was the easier place to build. Xcode and SwiftUI got me running fast. Wear OS was rougher in some ways (round screens clipped text I had not anticipated, my Pixel Watch dropped during ADB sessions over Wi-Fi) and better in others. I could sideload the same APK to my Pixel Watch and my Samsung watch, watch the same change behave differently on each, and read live logs through ADB instead of guessing. The Wear OS emulator let me record video of the screen as I tested. Both platforms had different failure modes. Both shipped.</p>
+    <p>The platform tradeoff became manageable: watchOS got me moving faster, Wear OS gave me better device-level visibility. The agent tradeoff was sharper. In my setup, two of the three agents needed me to describe the system before they could build. One could read it on its own, with a public demo login available. The platform choice affected friction. The agent choice affected momentum.</p>
+  </div>
+
+  <div class="tension-box">
+    <div class="tension-label">The honest version</div>
+    <div class="tension-body">
+      <p>The webapp had a public demo login. That meant Codex could inspect the flow without private credentials or repo access. A different product, behind private credentials or more complex onboarding, would have neutralized that advantage immediately. My best explanation is that Codex had the lowest context-acquisition cost in this setup, not that it is categorically the best scaffolding agent.</p>
+      <p>The workflow was not proven optimal. It was good enough to get both apps over the line. I am one founder shipping one app. Your portfolio might look different, and probably should.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">05</div>
+    <h2>What I would tell another builder</h2>
+  </div>
+
+  <div class="takeaway-list">
+    <div class="t-head">If you are picking AI tools for a real build</div>
+    <div class="takeaway-item">
+      <strong>Pick the tool that wins each part of the job, not the job overall.</strong>
+      <span class="t-note">The agent that scaffolds best may not be the agent that debugs best. Treat them as specialists.</span>
+    </div>
+    <div class="takeaway-item">
+      <strong>Prioritize tools that actually acquire context from your existing system.</strong>
+      <span class="t-note">Not just tools that advertise access to browsers, files, or repos. The capability that mattered in my run was the one that turned advertised access into useful context.</span>
+    </div>
+    <div class="takeaway-item">
+      <strong>Ask the better question.</strong>
+      <span class="t-note">Not "which agent is best?" The useful version was: "which agent found enough context in my setup to move first?"</span>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <div class="conclusion-hed">What I came away with</div>
+    <div class="prose">
+      <p>The companion app shipped on both wrists. Codex was useful before I had written the spec. Claude was useful after the code existed and started breaking. Antigravity was useful once I turned the product into requirements. The winning workflow was not one agent. It was context acquisition first, implementation second, debugging third, and different agents were better at different stages.</p>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <p><strong>Disclosure.</strong> I built the webapp and the companion app referenced in this post. SecondRise is the product underneath Her Health Stack. I am a paying user of OpenAI's products and of Anthropic's Claude. Antigravity was used in its public preview. No tool maker was contacted for comment, and this is not a sponsored post. The behavior of each AI tool reflects what I observed in my own sessions in April 2026 and should be read as a snapshot. All three tools are still changing fast. What I saw will not be exactly what you see. I am describing product behavior as I experienced it, not making a controlled comparison of model quality. I am not currently affiliated with Apple, Google, OpenAI, or Anthropic.</p>
+  </div>
+
+</div>
+</body>
+</html>
